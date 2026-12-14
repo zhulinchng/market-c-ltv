@@ -1,0 +1,9 @@
+segment,method_tier,D30,D60,D180,D360,confidence
+segment_aurora,Tier 1: Market C Production,7.15,15.5,31.9,74.41,Medium-High
+segment_borealis,Tier 2: Hybrid (C Early + Market A),4.47,7.49,19.25,46.54,Medium
+segment_cobalt,Tier 2: Winsorized Market C Production,9.29,12.06,16.82,26.65,Low-Medium
+segment_dune,Tier 1: Market C Production,21.37,25.66,34.76,58.09,Medium-High
+segment_ember,Tier 3: Mature Reference (A/B Midpoint),4.26,6.85,17.44,27.26,Medium-High
+segment_fjord,Tier 3: Mature Reference (Market B Provisional),12.1,12.1,67.96,147.19,Low-Medium
+segment_grove,Tier 4: Unavailable,,,,,Unavailable
+segment_harbor,Tier 3: Mature Reference (Market B Provisional),12.87,20.52,69.09,132.4,Low (Provisional)

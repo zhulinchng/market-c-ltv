@@ -1,0 +1,18 @@
+{
+  "globs": ["**/*.md"],
+  "ignores": [
+    "node_modules/**",
+    ".venv/**",
+    ".ruff_cache/**",
+    ".pytest_cache/**",
+    ".pi/**",
+    ".git/**"
+  ],
+  "config": {
+    // MD013 (line-length) is disabled: the documents are prose-heavy with long
+    // sentences and wide Markdown tables that cannot be wrapped without changing
+    // the table layout. The AI prompt log is a historical record and must not be
+    // rewrapped.
+    "MD013": false
+  }
+}

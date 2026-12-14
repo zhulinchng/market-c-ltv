@@ -1,0 +1,16 @@
+{
+  "name": "market-c-ltv-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markdown lint and Mermaid validation tooling for the Market C LTV documentation.",
+  "license": "ISC",
+  "scripts": {
+    "lint:md": "markdownlint-cli2 \"**/*.md\"",
+    "check:mermaid": "node scripts/check_mermaid.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "markdownlint-cli2": "0.24.2",
+    "mermaid": "12.4.1"
+  }
+}

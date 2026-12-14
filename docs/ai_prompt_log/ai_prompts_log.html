@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record of AI Prompts &amp; Validation Log</title>
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0 auto; max-width: 860px;
+  padding: 24px 16px 48px; color: #1d1d1f; background: #fafafa; }
+h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+.description { color: #444; }
+.meta { color: #666; font-size: 0.9rem; }
+#filter { width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 1rem;
+  border: 1px solid #bbb; border-radius: 6px; margin: 16px 0 8px; }
+#visible-count { color: #666; font-size: 0.9rem; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px;
+  margin-bottom: 16px; }
+summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; }
+.card-id { color: #0b5cad; margin-right: 6px; }
+section { margin-top: 12px; }
+h3 { font-size: 0.95rem; margin: 0 0 4px; color: #333; }
+blockquote { margin: 0; padding: 8px 12px; background: #f3f6fa; border-left: 3px solid #0b5cad;
+  white-space: pre-wrap; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: #f0f0f0;
+  padding: 0 3px; border-radius: 3px; }
+ul { margin: 0; padding-left: 20px; }
+footer { margin-top: 32px; color: #666; font-size: 0.85rem; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e6e6e6; background: #161618; }
+  .description, .meta, #visible-count, footer { color: #aaa; }
+  .card { background: #1f1f23; border-color: #333; }
+  h3 { color: #ccc; }
+  blockquote { background: #22262e; }
+  code { background: #2a2a2e; }
+  #filter { background: #1f1f23; color: #e6e6e6; border-color: #444; }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Record of AI Prompts &amp; Validation Log</h1>
+<p class="description">This log documents how AI assistance was used during the Market C LTV curve assignment, including the prompts issued, the analytical outputs obtained, and the independent verification and judgement applied to validate every result.</p>
+<p class="meta">4 prompts recorded from ai_prompts_log.md</p>
+<input id="filter" type="search" placeholder="Filter prompts by text" aria-label="Filter prompts">
+<p id="visible-count">4 of 4 shown</p>
+</header>
+<main>
+<article class="card">
+<details open>
+<summary><span class="card-id">Prompt 1</span> <span class="card-title">Initial Data Audit &amp; Schema Exploration</span></summary>
+<section>
+<h3>Prompt</h3>
+<blockquote>Inspect <code>market_c_user_level.parquet</code> and <code>markets_ab_reference_curves.parquet</code>. Check shapes, nulls, segment overlap across markets A, B, and C, <code>days_observed</code> distributions, and compute Market C&#x27;s eligible FTD counts and raw mean VTD across all 17 horizons using strict <code>days_observed &gt;= n</code> filtering.</blockquote>
+</section>
+<section>
+<h3>AI output</h3>
+<p>Generated an exploratory Python script returning user counts (<code>15,338</code> users across 8 segments), segment overlap matrix (identifying <code>segment_iris</code> and <code>segment_juniper</code> as A/B-only), and the full 8×17 FTD count and raw VTD tables.</p>
+</section>
+<section>
+<h3>Independent validation &amp; judgement</h3>
+<ul>
+<li>Verified zero duplicate <code>user_id</code> rows and zero nulls in Market C.</li>
+<li>Added an explicit <strong>immature-user leakage check</strong> comparing naive unfiltered means against <code>days_observed &gt;= n</code> eligible means, confirming that 12,184 immature users at D180 carry non-zero values and would bias the overall mean from <code>13.87</code> down to <code>8.19</code>.</li>
+<li>Audited <code>ftd_count</code> in Markets A and B and caught that three <code>value_type == &#x27;observed&#x27;</code> curves (<code>borealis</code> B, <code>grove</code> A, <code>harbor</code> A) never reach the 500-FTD threshold.</li>
+</ul>
+</section>
+</details>
+</article>
+<article class="card">
+<details open>
+<summary><span class="card-id">Prompt 2</span> <span class="card-title">Extreme-Value Diagnostics &amp; Cohort Consistency</span></summary>
+<section>
+<h3>Prompt</h3>
+<blockquote>For each Market C segment, identify the top 5 users by absolute eligible VTD and quantify how removing the top 1 user, top 2 users, or applying symmetric 0.5%/99.5% winsorization changes the segment mean at every horizon. Also check <code>segment_dune</code> for cohort-composition drift between <code>[180, 269]</code> and <code>[270+]</code> cohorts.</blockquote>
+</section>
+<section>
+<h3>AI output</h3>
+<p>Produced per-segment top-user tables and horizon-by-horizon comparisons of raw mean, standard error, ex-top-1, ex-top-2, and winsorized means.</p>
+</section>
+<section>
+<h3>Independent validation &amp; judgement</h3>
+<ul>
+<li>Confirmed that <code>segment_borealis</code>&#x27;s negative plunge at D60–D150 is driven by a single user (<code>user_04812</code>, <code>-27.7k</code> to <code>-28.2k</code>), and <code>segment_cobalt</code>&#x27;s plunge at D120–D150 is driven by two users (<code>user_06403</code>, <code>-29.0k</code>; <code>user_12686</code>, <code>-9.3k</code>).</li>
+<li>Rejected naive single-user deletion for <code>borealis</code> after verifying that removing *only* <code>-28.2k</code> (<code>user_04812</code>) while leaving <code>+11.1k</code> (<code>user_02377</code>) creates asymmetric upward bias (<code>D150 = 22.35</code> vs. <code>13.18</code> ex-top-2 and <code>14.79</code> in Market A).</li>
+<li>Verified cohort drift in <code>segment_dune</code>: the <code>270d+</code> cohort (<code>N=217</code>) averaged <code>D180 = 14.62</code> vs. <code>43.81</code> for the <code>[180, 269]</code> cohort (<code>N=483</code>), reinforcing the decision to anchor <code>dune</code> at D210 (<code>N=643</code>).</li>
+</ul>
+</section>
+</details>
+</article>
+<article class="card">
+<details open>
+<summary><span class="card-id">Prompt 3</span> <span class="card-title">Production Framework Verification &amp; Cross-Market Comparison</span></summary>
+<section>
+<h3>Prompt</h3>
+<blockquote>Implement the 5-step production monotonicity + OLS linear extrapolation framework from <code>ASSIGNMENT_BRIEF.md</code> and verify it against the supplied <code>extrapolated</code> rows in <code>markets_ab_reference_curves.parquet</code>. Then compare Market C against Markets A and B on both level ratios (<code>C/A</code>, <code>C/B</code>) and D360 growth multipliers.</blockquote>
+</section>
+<section>
+<h3>AI output</h3>
+<p>Implemented <code>apply_production_framework()</code>, validated it against Markets A/B, and computed scaling ratios and candidate D360 projections across all 8 segments.</p>
+</section>
+<section>
+<h3>Independent validation &amp; judgement</h3>
+<ul>
+<li>Verified exact reproduction of all five extrapolated A/B curves with maximum absolute difference <code>&lt;= 0.0074</code> (rounding precision), confirming zero implementation drift from production logic.</li>
+<li>Checked <code>segment_cobalt</code> Market A <code>ftd_count</code> and caught that Market A is itself linearly extrapolated from D90–D360 (<code>N=379</code> at D90), ruling out Market A as an empirical long-term shape reference.</li>
+<li>Checked <code>segment_fjord</code> Market B and flagged the abrupt jump from a 6-horizon plateau (<code>67.96</code> at D180–D330) to <code>147.19</code> at D360 (<code>N=549</code>) as an operational risk.</li>
+<li>Finalized the 4-tier decision framework, explicitly leaving <code>segment_grove</code> unavailable (<code>NaN</code>) rather than forcing an unsupported estimate.</li>
+</ul>
+</section>
+</details>
+</article>
+<article class="card">
+<details open>
+<summary><span class="card-id">Prompt 4</span> <span class="card-title">Reproducible Notebook, Visualizations &amp; Executive Summary</span></summary>
+<section>
+<h3>Prompt</h3>
+<blockquote>Package the full analysis into a self-contained, reproducible Jupyter notebook (<code>market_c_ltv_analysis.ipynb</code>) with three clean diagnostic and recommendation charts, programmatic monotonicity/non-negativity assertions, a long-format CSV export (<code>market_c_recommended_curves.csv</code>), and a concise written summary.</blockquote>
+</section>
+<section>
+<h3>AI output</h3>
+<p>Generated the notebook builder script, executed all cells end-to-end with embedded outputs and figures, exported the 136-row CSV, and drafted the executive summary.</p>
+</section>
+<section>
+<h3>Independent validation &amp; judgement</h3>
+<ul>
+<li>Visually inspected every rendered figure to confirm legibility, clean legends, no overlapping annotations, and accurate callouts.</li>
+<li>Ran automated assertions verifying non-negativity and cumulative monotonicity across all recommended curves and cross-checked every number in <code>executive_summary.md</code> against the executed notebook outputs and CSV.</li>
+</ul>
+</section>
+</details>
+</article>
+
+</main>
+<footer>
+<p>Generated by market_c_ltv.prompt_log from ai_prompts_log.md. The Markdown file is the source; edit it and regenerate this page instead of editing the HTML.</p>
+</footer>
+<script>
+(function () {
+  var input = document.getElementById("filter");
+  var cards = document.querySelectorAll(".card");
+  var counter = document.getElementById("visible-count");
+  input.addEventListener("input", function () {
+    var query = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = query === "" || card.textContent.toLowerCase().indexOf(query) !== -1;
+      card.hidden = !match;
+      if (match) { shown += 1; }
+    });
+    counter.textContent = shown + " of " + cards.length + " shown";
+  });
+})();
+</script>
+</body>
+</html>

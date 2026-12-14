@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+
+# Local harness and OS state
+.pi/
+.DS_Store
+.idea/
+.vscode/
+
+# Scratch
+*.tmp
+/scratch/
+
+# Node tooling (installed by npm ci)
+node_modules/
+
+# Supplied assignment brief (not part of the repository)
+input/ASSIGNMENT_BRIEF.md

@@ -1,0 +1,137 @@
+segment,horizon_days,recommended_vtd,method_tier,confidence,market_c_ftd_count,market_c_raw_vtd
+segment_aurora,7,2.55,Tier 1: Market C Production,Medium-High,6188,2.55
+segment_aurora,14,2.55,Tier 1: Market C Production,Medium-High,6068,2.07
+segment_aurora,20,3.89,Tier 1: Market C Production,Medium-High,5769,3.89
+segment_aurora,30,7.15,Tier 1: Market C Production,Medium-High,5059,7.15
+segment_aurora,40,7.81,Tier 1: Market C Production,Medium-High,4374,7.81
+segment_aurora,50,12.8,Tier 1: Market C Production,Medium-High,3991,12.8
+segment_aurora,60,15.5,Tier 1: Market C Production,Medium-High,3623,15.5
+segment_aurora,90,24.75,Tier 1: Market C Production,Medium-High,2834,24.75
+segment_aurora,120,31.9,Tier 1: Market C Production,Medium-High,2016,31.9
+segment_aurora,150,31.9,Tier 1: Market C Production,Medium-High,1444,27.44
+segment_aurora,180,31.9,Tier 1: Market C Production,Medium-High,615,30.71
+segment_aurora,210,44.13,Tier 1: Market C Production,Medium-High,0,
+segment_aurora,240,50.19,Tier 1: Market C Production,Medium-High,0,
+segment_aurora,270,56.24,Tier 1: Market C Production,Medium-High,0,
+segment_aurora,300,62.3,Tier 1: Market C Production,Medium-High,0,
+segment_aurora,330,68.36,Tier 1: Market C Production,Medium-High,0,
+segment_aurora,360,74.41,Tier 1: Market C Production,Medium-High,0,
+segment_borealis,7,2.01,Tier 2: Hybrid (C Early + Market A),Medium,5292,2.01
+segment_borealis,14,3.44,Tier 2: Hybrid (C Early + Market A),Medium,5021,3.44
+segment_borealis,20,3.44,Tier 2: Hybrid (C Early + Market A),Medium,4754,2.38
+segment_borealis,30,4.47,Tier 2: Hybrid (C Early + Market A),Medium,4199,4.47
+segment_borealis,40,4.47,Tier 2: Hybrid (C Early + Market A),Medium,3691,4.4
+segment_borealis,50,4.47,Tier 2: Hybrid (C Early + Market A),Medium,3387,4.3
+segment_borealis,60,7.49,Tier 2: Hybrid (C Early + Market A),Medium,3025,-3.12
+segment_borealis,90,10.68,Tier 2: Hybrid (C Early + Market A),Medium,2507,-3.0
+segment_borealis,120,12.58,Tier 2: Hybrid (C Early + Market A),Medium,1950,-3.72
+segment_borealis,150,14.79,Tier 2: Hybrid (C Early + Market A),Medium,1080,-3.73
+segment_borealis,180,19.25,Tier 2: Hybrid (C Early + Market A),Medium,496,-26.41
+segment_borealis,210,21.07,Tier 2: Hybrid (C Early + Market A),Medium,373,-33.06
+segment_borealis,240,29.23,Tier 2: Hybrid (C Early + Market A),Medium,69,210.26
+segment_borealis,270,45.34,Tier 2: Hybrid (C Early + Market A),Medium,0,
+segment_borealis,300,45.34,Tier 2: Hybrid (C Early + Market A),Medium,0,
+segment_borealis,330,45.34,Tier 2: Hybrid (C Early + Market A),Medium,0,
+segment_borealis,360,46.54,Tier 2: Hybrid (C Early + Market A),Medium,0,
+segment_cobalt,7,4.37,Tier 2: Winsorized Market C Production,Low-Medium,1679,5.13
+segment_cobalt,14,6.76,Tier 2: Winsorized Market C Production,Low-Medium,1608,8.13
+segment_cobalt,20,8.41,Tier 2: Winsorized Market C Production,Low-Medium,1544,9.6
+segment_cobalt,30,9.29,Tier 2: Winsorized Market C Production,Low-Medium,1434,11.3
+segment_cobalt,40,10.87,Tier 2: Winsorized Market C Production,Low-Medium,1352,12.42
+segment_cobalt,50,11.06,Tier 2: Winsorized Market C Production,Low-Medium,1288,13.68
+segment_cobalt,60,12.06,Tier 2: Winsorized Market C Production,Low-Medium,1225,14.08
+segment_cobalt,90,12.06,Tier 2: Winsorized Market C Production,Low-Medium,1027,11.81
+segment_cobalt,120,12.06,Tier 2: Winsorized Market C Production,Low-Medium,874,-5.98
+segment_cobalt,150,14.73,Tier 2: Winsorized Market C Production,Low-Medium,643,-37.85
+segment_cobalt,180,16.82,Tier 2: Winsorized Market C Production,Low-Medium,373,1.86
+segment_cobalt,210,18.46,Tier 2: Winsorized Market C Production,Low-Medium,167,16.02
+segment_cobalt,240,20.1,Tier 2: Winsorized Market C Production,Low-Medium,58,-2.31
+segment_cobalt,270,21.74,Tier 2: Winsorized Market C Production,Low-Medium,0,
+segment_cobalt,300,23.38,Tier 2: Winsorized Market C Production,Low-Medium,0,
+segment_cobalt,330,25.02,Tier 2: Winsorized Market C Production,Low-Medium,0,
+segment_cobalt,360,26.65,Tier 2: Winsorized Market C Production,Low-Medium,0,
+segment_dune,7,14.11,Tier 1: Market C Production,Medium-High,912,14.11
+segment_dune,14,16.13,Tier 1: Market C Production,Medium-High,904,16.13
+segment_dune,20,21.37,Tier 1: Market C Production,Medium-High,902,21.37
+segment_dune,30,21.37,Tier 1: Market C Production,Medium-High,891,21.02
+segment_dune,40,23.14,Tier 1: Market C Production,Medium-High,889,23.14
+segment_dune,50,24.3,Tier 1: Market C Production,Medium-High,884,24.3
+segment_dune,60,25.66,Tier 1: Market C Production,Medium-High,876,25.66
+segment_dune,90,28.03,Tier 1: Market C Production,Medium-High,863,28.03
+segment_dune,120,31.4,Tier 1: Market C Production,Medium-High,834,31.4
+segment_dune,150,32.88,Tier 1: Market C Production,Medium-High,766,32.88
+segment_dune,180,34.76,Tier 1: Market C Production,Medium-High,700,34.76
+segment_dune,210,42.55,Tier 1: Market C Production,Medium-High,643,42.55
+segment_dune,240,44.43,Tier 1: Market C Production,Medium-High,477,36.2
+segment_dune,270,47.84,Tier 1: Market C Production,Medium-High,217,34.2
+segment_dune,300,51.26,Tier 1: Market C Production,Medium-High,213,34.32
+segment_dune,330,54.68,Tier 1: Market C Production,Medium-High,183,39.46
+segment_dune,360,58.09,Tier 1: Market C Production,Medium-High,116,71.93
+segment_ember,7,1.01,Tier 3: Mature Reference (A/B Midpoint),Medium-High,393,3.43
+segment_ember,14,2.54,Tier 3: Mature Reference (A/B Midpoint),Medium-High,393,2.94
+segment_ember,20,3.04,Tier 3: Mature Reference (A/B Midpoint),Medium-High,391,2.67
+segment_ember,30,4.26,Tier 3: Mature Reference (A/B Midpoint),Medium-High,389,0.52
+segment_ember,40,5.2,Tier 3: Mature Reference (A/B Midpoint),Medium-High,388,1.31
+segment_ember,50,6.12,Tier 3: Mature Reference (A/B Midpoint),Medium-High,385,4.34
+segment_ember,60,6.85,Tier 3: Mature Reference (A/B Midpoint),Medium-High,380,5.41
+segment_ember,90,9.08,Tier 3: Mature Reference (A/B Midpoint),Medium-High,291,-1.94
+segment_ember,120,11.88,Tier 3: Mature Reference (A/B Midpoint),Medium-High,190,-1.0
+segment_ember,150,15.09,Tier 3: Mature Reference (A/B Midpoint),Medium-High,48,18.61
+segment_ember,180,17.44,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_ember,210,18.54,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_ember,240,20.04,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_ember,270,22.9,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_ember,300,24.43,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_ember,330,26.66,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_ember,360,27.26,Tier 3: Mature Reference (A/B Midpoint),Medium-High,0,
+segment_fjord,7,6.03,Tier 3: Mature Reference (Market B Provisional),Low-Medium,350,-0.08
+segment_fjord,14,6.03,Tier 3: Mature Reference (Market B Provisional),Low-Medium,335,3.35
+segment_fjord,20,12.1,Tier 3: Mature Reference (Market B Provisional),Low-Medium,325,2.99
+segment_fjord,30,12.1,Tier 3: Mature Reference (Market B Provisional),Low-Medium,293,11.03
+segment_fjord,40,12.1,Tier 3: Mature Reference (Market B Provisional),Low-Medium,261,8.71
+segment_fjord,50,12.1,Tier 3: Mature Reference (Market B Provisional),Low-Medium,239,12.36
+segment_fjord,60,12.1,Tier 3: Mature Reference (Market B Provisional),Low-Medium,195,30.1
+segment_fjord,90,41.72,Tier 3: Mature Reference (Market B Provisional),Low-Medium,94,5.94
+segment_fjord,120,55.83,Tier 3: Mature Reference (Market B Provisional),Low-Medium,33,44.42
+segment_fjord,150,60.27,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,180,67.96,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,210,67.96,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,240,67.96,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,270,67.96,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,300,67.96,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,330,67.96,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_fjord,360,147.19,Tier 3: Mature Reference (Market B Provisional),Low-Medium,0,
+segment_grove,7,,Tier 4: Unavailable,Unavailable,70,2.01
+segment_grove,14,,Tier 4: Unavailable,Unavailable,70,3.13
+segment_grove,20,,Tier 4: Unavailable,Unavailable,69,3.35
+segment_grove,30,,Tier 4: Unavailable,Unavailable,67,3.38
+segment_grove,40,,Tier 4: Unavailable,Unavailable,67,3.53
+segment_grove,50,,Tier 4: Unavailable,Unavailable,67,3.91
+segment_grove,60,,Tier 4: Unavailable,Unavailable,64,-1.2
+segment_grove,90,,Tier 4: Unavailable,Unavailable,17,5.3
+segment_grove,120,,Tier 4: Unavailable,Unavailable,6,5.96
+segment_grove,150,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,180,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,210,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,240,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,270,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,300,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,330,,Tier 4: Unavailable,Unavailable,0,
+segment_grove,360,,Tier 4: Unavailable,Unavailable,0,
+segment_harbor,7,12.19,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),19,-18.13
+segment_harbor,14,12.87,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),19,-9.45
+segment_harbor,20,12.87,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),18,-6.85
+segment_harbor,30,12.87,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),18,-4.13
+segment_harbor,40,14.59,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),17,-7.79
+segment_harbor,50,20.52,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),16,-20.34
+segment_harbor,60,20.52,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),15,-21.92
+segment_harbor,90,28.88,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),12,-28.47
+segment_harbor,120,38.25,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),12,-28.76
+segment_harbor,150,47.71,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),11,-32.24
+segment_harbor,180,69.09,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),9,-43.41
+segment_harbor,210,93.97,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),8,-43.84
+segment_harbor,240,93.97,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),5,-71.17
+segment_harbor,270,93.97,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),5,-71.17
+segment_harbor,300,110.8,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),5,-71.17
+segment_harbor,330,121.6,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),5,-71.17
+segment_harbor,360,132.4,Tier 3: Mature Reference (Market B Provisional),Low (Provisional),5,-71.17
